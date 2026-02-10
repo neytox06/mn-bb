@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Diaporama d'amour ❤️</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Musique -->
+  <audio autoplay loop>
+    <source src="Ed Sheeran - Perfect (Official Music Video)_(M)_2Vv-BfVoq4g.m4a" type="audio/mpeg">
+  </audio>
+
+  <!-- Titre -->
+  <h1 class="neon big">Diaporama d'Amour ❤️</h1>
+
+  <!-- Diaporama -->
+  <div class="slideshow-container">
+    <div class="slide fade zoom"><img src="photos8 (1).jpg"></div>
+    <div class="slide fade zoom"><img src="photos8 (2).jpg"></div>
+    <div class="slide fade zoom"><img src="photos8 (3).jpg"></div>
+    <div class="slide fade zoom"><img src="photos8 (4).jpg"></div>
+    <div class="slide fade zoom"><img src="photos8 (5).jpg"></div>
+    <div class="slide fade zoom"><img src="photos8 (6).jpg"></div>
+    <div class="slide fade zoom"><img src="photos8 (7).jpg"></div>
+    <div class="slide fade zoom"><img src="photos8 (8).jpg"></div>
+  </div>
+
+  <!-- Bouton retour -->
+  <a href="page2.html" class="choice-btn">⬅ Retour</a>
+
+  <!-- Cœurs animés -->
+  <script>
+    // Animation des cœurs
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (20 + Math.random() * 40) + "px";
+      heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 8000);
+    }
+    setInterval(createHeart, 200);
+
+    // Diaporama lent
+    let index = 0;
+    function showSlides() {
+      const slides = document.getElementsByClassName("slide");
+      for (let i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";
+      }
+      index++;
+      if (index > slides.length) index = 1;
+      slides[index - 1].style.display = "block";
+      setTimeout(showSlides, 5000); // 5 secondes par image (lent)
+    }
+    showSlides();
+  </script>
+
+</body>
+</html>
